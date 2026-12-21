@@ -1,0 +1,14 @@
+{
+  "name": "barbearia-rota-66-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page autoral da Barbearia Rota 66 — HTML + Tailwind CSS (build local)",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.0.0"
+  }
+}

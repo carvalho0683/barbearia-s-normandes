@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../assets/js/main.js";
+
+/* ── Design tokens — Direção de arte Carvalho Comunicação ─────────────── */
+@theme {
+  /* Cores editoriais dark */
+  --color-ink: #0b0b0c; /* fundo principal */
+  --color-surface: #141416; /* superfícies / cards */
+  --color-surface-2: #1b1b1e; /* superfície elevada (hover) */
+  --color-gold: #c8a96a; /* acento metálico quente */
+  --color-gold-soft: #d9c391; /* acento para texto pequeno (contraste AA) */
+  --color-bone: #f2efe9; /* texto principal */
+  --color-mist: #a3a099; /* texto secundário */
+
+  /* Tipografia de alto contraste */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+/* ── Componentes utilitários da marca ──────────────────────────────────── */
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border-radius: 2px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: var(--color-gold-soft);
+    transform: translateY(-1px);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+@utility rule-gold {
+  border-left: 2px solid var(--color-gold);
+  padding-left: 1.25rem;
+}
+
+/* Botão fixo mobile: respeita a área segura de iPhones */
+@utility pb-safe {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* ── Placeholders visuais (Fase 4) — troca trivial por fotos reais ──────
+   Enquanto não houver foto em assets/img/, usamos gradiente editorial que
+   imita a luz quente sobre parede escura. Para trocar por foto real,
+   veja o comentário PLACEHOLDER no index.html de cada bloco.            */
+@utility ph-hero {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(
+      ellipse 70% 55% at 72% 28%,
+      rgba(200, 169, 106, 0.18),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 18% 82%,
+      rgba(200, 169, 106, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #141416 0%, #0b0b0c 100%);
+}
+
+@utility ph-tile {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(200, 169, 106, 0.14),
+      transparent 72%
+    ),
+    linear-gradient(160deg, #1b1b1e 0%, #0b0b0c 100%);
+}
+
+/* ── Reveal on scroll (desligado sob prefers-reduced-motion) ───────────── */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
