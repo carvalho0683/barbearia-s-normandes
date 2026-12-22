@@ -22,5 +22,10 @@ plans/
 assets/img/video barrbearia.html
 assets/img/video barrbearia_files/
 
+# Apresentação ao cliente (as capturas são regeneráveis pelo script)
+apresentacao/_validacao/
+apresentacao/_cap/
+apresentacao/img/*.png
+
 .vercel
 .env*

@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
     "watch": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
-    "check": "html-validate index.html",
+    "check": "html-validate index.html apresentacao/index.html",
     "build:check": "npm run build && npm run check"
   },
   "devDependencies": {
