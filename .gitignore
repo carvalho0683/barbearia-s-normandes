@@ -15,3 +15,9 @@ Thumbs.db
 
 # Vercel
 .vercel/
+
+# Material de trabalho (não vai ao deploy)
+code.txt
+plans/
+assets/img/video barrbearia.html
+assets/img/video barrbearia_files/

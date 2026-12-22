@@ -1,29 +1,27 @@
-# assets/img — Fotos reais da Barbearia Rota 66
+# assets/img — Fotos da Barbearia Rota 66
 
-A página está usando **placeholders CSS** (gradiente editorial + ícone dourado)
-enquanto não houver fotos reais. Nenhum arquivo é obrigatório: a página funciona
-sem imagens.
+Fotos reais fornecidas pelo cliente (21/12/2026) — todas em uso na página.
 
-## Para trocar por fotos reais
+| Arquivo          | Uso na página                         | Dimensões |
+| ---------------- | ------------------------------------- | --------- |
+| `1.webp`         | Fundo do hero (§ hero)                | 329×510   |
+| `normandes.webp` | Galeria 4:5 — Normandes cortando      | 287×510   |
+| `3.webp`         | Galeria 4:5 — cliente com fade + logo | 287×510   |
+| `5.webp`         | Galeria 4:5 — balcão Jack Daniels     | 287×510   |
+| `2.webp`         | Galeria 4:5 — prateleira de produtos  | 386×510   |
+| `4.webp`         | Reserva (close do corte fade)         | 368×510   |
 
-Coloque os arquivos abaixo nesta pasta e edite o `index.html` no bloco marcado
-com `PLACEHOLDER FOTO REAL`:
+## Observações
 
-| Arquivo esperado          | Proporção                 | Onde entra                                                                                     |
-| ------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------- |
-| `hero.jpg`                | **16:9** (ex.: 1920×1080) | seção `§ hero` — substituir a `<div class="ph-hero">` pela `<img>` indicada no comentário      |
-| `detalhe-ferramentas.jpg` | **4:5** (ex.: 1024×1280)  | grid `§ bastidores` — substituir o `<div class="ph-tile">` pela `<img>` indicada no comentário |
-| `toalha-quente.jpg`       | **4:5**                   | idem                                                                                           |
-| `estacao-trabalho.jpg`    | **4:5**                   | idem                                                                                           |
-| `ambiente.jpg`            | **4:5**                   | idem                                                                                           |
+- As fotos são **retrato com 510px de altura**. No hero (full-bleed) a foto
+  `1.webp` é ampliada — o overlay escuro (`opacity-45` + gradiente) compensa,
+  mas uma foto horizontal em resolução maior (≥1600px) deixaria o hero nítido.
+- `normandes.webp` está pronta para uso futuro (ex.: seção "Equipe").
+- Para trocar uma foto: substitua o arquivo mantendo o nome, ou atualize o
+  `src`/`width`/`height`/`alt` no `index.html` (blocos marcados nas seções
+  § hero e § bastidores). Não é preciso `npm run build`.
 
-## Direção de arte das fotos
+## Fora do Git/deploy
 
-- Iluminação **escura, alto contraste** — paredes quase pretas (`#0B0B0C`),
-  superfícies carvão (`#141416`), acento metálico quente (`#C8A96A`).
-- **Zero texto, zero logo, zero marca d'água** nas imagens.
-- Sem pessoas identificáveis sem autorização (usar enquadramentos de mãos,
-  ferramentas e ambiente).
-
-Depois de adicionar as fotos: `npm run build` não é necessário (CSS já pronto),
-apenas validar o HTML e revisar no browser.
+`video barrbearia.html` e `video barrbearia_files/` estão no `.gitignore`
+(material de trabalho do cliente — não vai ao repositório nem à Vercel).

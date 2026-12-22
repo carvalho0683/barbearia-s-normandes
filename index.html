@@ -2,6 +2,11 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <script>
+      /* Marca que o JS está ativo: o reveal (opacity 0) só se aplica sob .js,
+         garantindo página visível mesmo sem JavaScript */
+      document.documentElement.classList.add("js");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Barbearia Rota 66 | Corte e Barba no Bairro Europa, BH</title>
     <meta
@@ -12,7 +17,7 @@
     <link rel="canonical" href="https://barbeariarota66.vercel.app/" />
 
     <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="business.business" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta
       property="og:title"
@@ -34,6 +39,7 @@
     />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.ico" sizes="32x32" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -48,7 +54,7 @@
         "@context": "https://schema.org",
         "@type": "HairSalon",
         "name": "Barbearia Rota 66",
-        "description": "Barbearia no bairro Europa, Belo Horizonte/MG. Corte masculino, barba com toalha quente e sobrancelha com hora marcada.",
+        "description": "Barbearia no bairro Europa, Belo Horizonte/MG. Corte masculino e barba com toalha quente com hora marcada.",
         "telephone": "+5531986707298",
         "address": {
           "@type": "PostalAddress",
@@ -186,17 +192,22 @@
       </nav>
     </header>
 
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
       <!-- § hero -->
       <section
         id="hero"
         class="relative flex min-h-svh items-center overflow-hidden pt-20"
       >
-        <!-- PLACEHOLDER FOTO REAL (16:9): substituir a div abaixo por:
-             <img src="assets/img/hero.jpg" alt="Interior da Barbearia Rota 66"
-                  class="absolute inset-0 h-full w-full object-cover opacity-45"
-                  fetchpriority="high"> -->
-        <div class="ph-hero absolute inset-0" aria-hidden="true"></div>
+        <!-- FOTO REAL (original era 16:9; a foto é retrato — o object-cover
+             faz o recorte sob o overlay escuro) -->
+        <img
+          src="assets/img/1.webp"
+          alt="Interior da Barbearia Rota 66 com cadeiras de barbeiro, sofá e galeria de fotos na parede"
+          class="absolute inset-0 h-full w-full object-cover object-center opacity-45"
+          fetchpriority="high"
+          width="329"
+          height="510"
+        />
         <div
           class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40"
           aria-hidden="true"
@@ -212,7 +223,7 @@
           </h1>
           <p class="mt-6 max-w-xl text-lg text-mist md:text-xl">
             Atendimento com hora marcada no bairro Europa, em Belo Horizonte.
-            Corte masculino, barba clássica e sobrancelha.
+            Corte masculino, barba clássica e combo.
           </p>
           <div
             class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
@@ -467,118 +478,45 @@
           </p>
 
           <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-            <!-- Cada figure: PLACEHOLDER FOTO REAL (4:5) — trocar o div.ph-tile
-                 por <img src="assets/img/<nome>.jpg" alt="..." loading="lazy"
-                 class="aspect-4/5 w-full object-cover" width="1024" height="1280"> -->
             <figure class="reveal relative overflow-hidden">
-              <div
-                class="ph-tile flex aspect-4/5 w-full flex-col items-center justify-center gap-3 p-4"
-                role="img"
-                aria-label="Foto do detalhe das ferramentas do barbeiro (placeholder)"
-              >
-                <svg
-                  class="h-10 w-10 text-gold/80"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.25"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M7.848 8.25l1.536.446M7.848 8.25a3 3 0 11-5.196-3 3 3 0 015.196 3zm1.536.446a2.165 2.165 0 011.083 1.839c.005.351.05.705.146 1.053M7.848 8.25L18 22.5M18.096 22.5a2.165 2.165 0 001.083-1.838c.005-.352.05-.706.146-1.055M18.096 22.5L9.18 13.05m0 0L7.848 8.25m1.332 4.8l-.137 2.28M9.18 13.05l-2.696-.394"
-                  />
-                </svg>
-                <span class="text-xs tracking-widest text-mist uppercase">
-                  Ferramentas
-                </span>
-              </div>
+              <img
+                src="assets/img/normandes.webp"
+                alt="Normandes cortando o cabelo de um cliente na cadeira da barbearia"
+                class="aspect-4/5 w-full object-cover grayscale-[15%] transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+                width="287"
+                height="510"
+              />
             </figure>
             <figure class="reveal relative overflow-hidden">
-              <div
-                class="ph-tile flex aspect-4/5 w-full flex-col items-center justify-center gap-3 p-4"
-                role="img"
-                aria-label="Foto do serviço de toalha quente na barba (placeholder)"
-              >
-                <svg
-                  class="h-10 w-10 text-gold/80"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.25"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.047 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 21a9.764 9.764 0 004.68-1.176"
-                  />
-                </svg>
-                <span class="text-xs tracking-widest text-mist uppercase">
-                  Toalha quente
-                </span>
-              </div>
+              <img
+                src="assets/img/3.webp"
+                alt="Cliente com corte fade e barba finalizados em frente à logo Rota 66"
+                class="aspect-4/5 w-full object-cover grayscale-[15%] transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+                width="287"
+                height="510"
+              />
             </figure>
             <figure class="reveal relative overflow-hidden">
-              <div
-                class="ph-tile flex aspect-4/5 w-full flex-col items-center justify-center gap-3 p-4"
-                role="img"
-                aria-label="Foto da estação de trabalho da barbearia (placeholder)"
-              >
-                <svg
-                  class="h-10 w-10 text-gold/80"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.25"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                <span class="text-xs tracking-widest text-mist uppercase">
-                  Estação
-                </span>
-              </div>
+              <img
+                src="assets/img/5.webp"
+                alt="Balcão da barbearia com taças Jack Daniels e a logo Rota 66 ao fundo"
+                class="aspect-4/5 w-full object-cover grayscale-[15%] transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+                width="287"
+                height="510"
+              />
             </figure>
             <figure class="reveal relative overflow-hidden">
-              <div
-                class="ph-tile flex aspect-4/5 w-full flex-col items-center justify-center gap-3 p-4"
-                role="img"
-                aria-label="Foto do ambiente da barbearia (placeholder)"
-              >
-                <svg
-                  class="h-10 w-10 text-gold/80"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.25"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M2.25 21h19.5M3.75 3h15a.75.75 0 01.75.75v16.5a.75.75 0 01-.75.75h-15a.75.75 0 01-.75-.75V3.75A.75.75 0 013.75 3zM6 6h.008v.008H6V6zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0h.008v.008h-.008V6zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0h.008v.008h-.008V6zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM6 9.75h.008v.008H6V9.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0h.008v.008h-.008V9.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0h.008v.008h-.008V9.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM6 13.5h.008v.008H6V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0h.008v.008h-.008V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0h.008v.008h-.008V13.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-                  />
-                </svg>
-                <span class="text-xs tracking-widest text-mist uppercase">
-                  Ambiente
-                </span>
-              </div>
+              <img
+                src="assets/img/2.webp"
+                alt="Prateleira iluminada com produtos de cabelo e barba"
+                class="aspect-4/5 w-full object-cover grayscale-[15%] transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+                width="386"
+                height="510"
+              />
             </figure>
           </div>
         </div>
@@ -602,8 +540,10 @@
           </p>
         </div>
 
-        <!-- ⚠️ PLACEHOLDER: depoimentos provisórios — substituir pelos textos reais do Google -->
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <!-- ⚠️ PLACEHOLDER: depoimentos provisórios — o main.js os renderiza
+             a partir de site.config.js (depoimentos); o HTML abaixo é o
+             fallback para JS desativado. Substituir pelos textos reais. -->
+        <div class="mt-12 grid gap-6 md:grid-cols-3" id="depoimentos-grid">
           <blockquote class="reveal rule-gold bg-surface p-6">
             <p class="text-bone">
               “Corte impecável e atendimento sem erro. Recomendo demais.”
@@ -676,7 +616,9 @@
               <h3 class="mb-1 text-xs tracking-widest text-mist uppercase">
                 Pagamento
               </h3>
-              <p class="text-bone">Crédito · Débito · Aproximação (NFC)</p>
+              <p class="text-bone" data-config="pagamentos">
+                Crédito · Débito · Pagamento por aproximação (NFC)
+              </p>
             </div>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -915,9 +857,9 @@
             Horário
           </h2>
           <ul class="text-mist">
-            <li>Terça a sexta: 09h às 19h</li>
-            <li>Sábado: 09h às 18h</li>
-            <li>Domingo e segunda: fechado</li>
+            <li data-config="horario-0">Terça a sexta: 09h às 19h</li>
+            <li data-config="horario-1">Sábado: 09h às 18h</li>
+            <li data-config="horario-2">Domingo e segunda: fechado</li>
           </ul>
         </div>
       </div>

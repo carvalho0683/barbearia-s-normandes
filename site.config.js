@@ -1,7 +1,16 @@
 /* ══════════════════════════════════════════════════════════════════════
-   SITE CONFIG — Barbearia Rota 66
-   Fonte ÚNICA de dados editáveis. Troque os valores aqui; a página e o
-   JSON-LD são atualizados automaticamente ao carregar.
+   SITE.CONFIG.JS — Barbearia Rota 66
+   Fonte de dados editáveis da página.
+
+   ATUALIZAÇÃO AUTOMÁTICA (ao recarregar a página):
+     nome, tagline, whatsapp, endereco, horarios (texto + JSON-LD),
+     instagram, avaliacao (nota/total/URL), pagamentos, barbeiros,
+     servicos (nome/preco/duracao), depoimentos, mapa (embed/rota).
+
+   EDIÇÃO MANUAL (fora do config — ver DEPLOY-CHECKLIST.md):
+     • FAQ: texto em index.html (§ faq) E JSON-LD #ld-faq — editar os dois juntos
+     • canonical / og:url quando houver domínio próprio
+
    ⚠️ PLACEHOLDERS antes da entrega ao cliente (ver DEPLOY-CHECKLIST.md):
       1. precos/duracao dos servicos
       2. textos reais das avaliacoes do Google
@@ -25,10 +34,23 @@ window.SITE_CONFIG = {
     completo: "Rua Haia, 15 — Europa, Belo Horizonte - MG, 31620-560",
   },
 
-  /* ter–sex 9h–19h · sáb 9h–18h · dom/seg fechado */
+  /* ter–sex 9h–19h · sáb 9h–18h · dom/seg fechado
+     dayOfWeek/opens/closes alimentam o JSON-LD (vazio = dia fechado) */
   horarios: [
-    { dias: "Terça a sexta", faixa: "09h às 19h" },
-    { dias: "Sábado", faixa: "09h às 18h" },
+    {
+      dias: "Terça a sexta",
+      faixa: "09h às 19h",
+      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "19:00",
+    },
+    {
+      dias: "Sábado",
+      faixa: "09h às 18h",
+      dayOfWeek: ["Saturday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
     { dias: "Domingo e segunda", fechado: true },
   ],
 

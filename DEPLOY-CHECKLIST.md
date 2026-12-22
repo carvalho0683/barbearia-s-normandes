@@ -33,8 +33,8 @@ Os 3 depoimentos atuais são **provisórios** (`"Cliente Rota 66"`). Substitua p
 
 **Como trocar:**
 
-1. Atualize `depoimentos` em `site.config.js`.
-2. Atualize os 3 `<blockquote>` na seção `§ avaliacoes` do `index.html` (o conteúdo estático é o que aparece sem JS e no SEO).
+1. Atualize `depoimentos` em `site.config.js` (o `main.js` renderiza os cards a partir dele).
+2. Atualize os 3 `<blockquote>` estáticos no `index.html` (§ avaliacoes) — é o fallback sem JS e o que os crawlers veem primeiro. Mantenha os dois em sincronia.
 
 ---
 
@@ -42,12 +42,14 @@ Os 3 depoimentos atuais são **provisórios** (`"Cliente Rota 66"`). Substitua p
 
 - [ ] `npm run build` executado sem erros (gera `assets/css/styles.css`)
 - [ ] Placeholder 1 (preços/duração) **substituído** por valores reais
-- [ ] Placeholder 2 (avaliações) **substituído** por textos reais
+- [ ] Placeholder 2 (avaliações) **substituído** por textos reais (config **e** HTML)
 - [ ] Número do WhatsApp conferido: `(31) 98670-7298` → `5531986707298`
-- [ ] Endereço e horários conferidos com o cliente
+- [ ] Endereço e horários conferidos com o cliente (horários: `site.config.js` → `horarios`, inclui os campos `dayOfWeek/opens/closes` do JSON-LD)
+- [ ] FAQ em sincronia: se alterar o texto em `index.html` (§ faq), atualize também o JSON-LD `#ld-faq` (é estático)
+- [ ] Quando houver domínio próprio: atualizar `canonical`, `og:url` e o domínio no `site.config.js`/`index.html`
 - [ ] Teste dos CTAs de WhatsApp (3 serviços × barbeiro) em celular real
 - [ ] Lighthouse mobile: SEO ≥ 90, Acessibilidade ≥ 90, Performance ≥ 90
-- [ ] HTML válido (zero erros)
+- [ ] HTML válido (zero erros): `npm run check`
 - [ ] Console do navegador sem erros em 360/768/1440 px
 - [ ] Fallback sem JS: página legível, CTAs apontam para link genérico
 - [ ] `git status` limpo (nenhum segredo, nenhum arquivo temporário)
@@ -57,13 +59,10 @@ Os 3 depoimentos atuais são **provisórios** (`"Cliente Rota 66"`). Substitua p
 ## 📦 Deploy
 
 ```bash
-# 1. Build final
-npm run build
+# 1. Build + validação
+npm run build:check
 
-# 2. (Opcional) checagem rápida
-npx html-validate index.html
-
-# 3. Deploy Vercel
+# 2. Deploy Vercel
 npx vercel --prod
 ```
 

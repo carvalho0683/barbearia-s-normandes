@@ -2,7 +2,8 @@
    MAIN.JS — Barbearia Rota 66
    • Aplica site.config.js no DOM (spans data-config)
    • Monta links WhatsApp com mensagem pré-preenchida (serviço + barbeiro)
-   • Regenera JSON-LD (HairSalon + FAQPage) a partir do config
+   • Regenera JSON-LD (HairSalon) a partir do config
+     (FAQPage #ld-faq é estático — editar HTML e JSON-LD juntos, ver checklist)
    • Reveal on scroll (com respeito a prefers-reduced-motion)
    • Botão fixo mobile (aparece após o hero)
    Sem dependências externas.
@@ -16,22 +17,17 @@
   /* ── Helpers ─────────────────────────────────────────────────────────── */
 
   function waLink(servico, barbeiro) {
-    var nomeServico = servico || "A definir";
-    var nomeBarbeiro = barbeiro || "A definir";
-    var texto =
-      "Olá! Vim pela Barbearia Rota 66. " +
-      "Serviço: " +
-      nomeServico +
-      ". " +
-      "Barbeiro: " +
-      nomeBarbeiro +
-      ". " +
-      "Gostaria de agendar um horário.";
+    // Mensagem condicional: sem serviço/barbeiro definidos, não envia
+    // "A definir" para o WhatsApp do negócio (ex.: CTA do hero).
+    var partes = ["Olá! Vim pela Barbearia Rota 66."];
+    if (servico) partes.push("Serviço: " + servico + ".");
+    if (barbeiro) partes.push("Barbeiro: " + barbeiro + ".");
+    partes.push("Gostaria de agendar um horário.");
     return (
       "https://wa.me/" +
       cfg.whatsapp.numero +
       "?text=" +
-      encodeURIComponent(texto)
+      encodeURIComponent(partes.join(" "))
     );
   }
 
@@ -39,7 +35,12 @@
     for (var i = 0; i < cfg.servicos.length; i++) {
       if (cfg.servicos[i].id === id) return cfg.servicos[i];
     }
-    return cfg.servicos[0];
+    return cfg.servicos[0] || null;
+  }
+
+  /* Defesa em profundidade: só aceita URLs https vindas do config */
+  function urlHttps(u) {
+    return typeof u === "string" && /^https:\/\//.test(u) ? u : "#";
   }
 
   function setText(sel, valor) {
@@ -63,20 +64,26 @@
     var chave = el.getAttribute("data-config");
 
     if (chave === "instagram-url") {
-      el.href = cfg.instagram.url;
+      el.href = urlHttps(cfg.instagram.url);
       el.textContent = cfg.instagram.handle;
       return;
     }
     if (chave === "avaliacao-url") {
-      el.href = cfg.avaliacao.url;
+      el.href = urlHttps(cfg.avaliacao.url);
       return;
     }
     if (chave === "rota-url") {
-      el.href = cfg.mapa.rota;
+      el.href = urlHttps(cfg.mapa.rota);
       return;
     }
     if (chave === "mapa-embed") {
-      el.src = cfg.mapa.embed;
+      el.src = urlHttps(cfg.mapa.embed);
+      return;
+    }
+    if (chave === "pagamentos") {
+      if (cfg.pagamentos && cfg.pagamentos.length) {
+        el.textContent = cfg.pagamentos.join(" · ");
+      }
       return;
     }
     if (chave.indexOf("horario-") === 0) {
@@ -102,6 +109,26 @@
     }
   });
 
+  // Depoimentos: renderizados a partir do config (o HTML traz fallback
+  // estático para o caso de JS desativado)
+  var gridDepoimentos = document.getElementById("depoimentos-grid");
+  if (gridDepoimentos && cfg.depoimentos && cfg.depoimentos.length) {
+    gridDepoimentos.textContent = "";
+    cfg.depoimentos.forEach(function (d) {
+      var bq = document.createElement("blockquote");
+      bq.className = "reveal is-visible rule-gold bg-surface p-6";
+      var p = document.createElement("p");
+      p.className = "text-bone";
+      p.textContent = "“" + d.texto + "”";
+      var foot = document.createElement("footer");
+      foot.className = "mt-4 text-sm text-mist";
+      foot.textContent = "— " + d.nome;
+      bq.appendChild(p);
+      bq.appendChild(foot);
+      gridDepoimentos.appendChild(bq);
+    });
+  }
+
   // WhatsApp: todos os [data-wa-cta] e [data-wa-servico]
   document.querySelectorAll("[data-wa-cta]").forEach(function (el) {
     el.href = waLink(null, null);
@@ -111,7 +138,7 @@
 
   document.querySelectorAll("[data-wa-servico]").forEach(function (el) {
     var svc = servicoPorId(el.getAttribute("data-wa-servico"));
-    el.href = waLink(svc.nome, null);
+    el.href = waLink(svc ? svc.nome : null, null);
     el.target = "_blank";
     el.rel = "noopener noreferrer";
   });
@@ -164,6 +191,21 @@
   /* ── 3. JSON-LD regenerado do config ─────────────────────────────────── */
 
   function rebuildJsonLd() {
+    // Horários derivados de cfg.horarios (fonte única) — entradas com
+    // dayOfWeek/opens/closes viram OpeningHoursSpecification
+    var specs = (cfg.horarios || [])
+      .filter(function (h) {
+        return h.dayOfWeek && h.opens && h.closes;
+      })
+      .map(function (h) {
+        return {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: h.dayOfWeek,
+          opens: h.opens,
+          closes: h.closes,
+        };
+      });
+
     var ldLocal = {
       "@context": "https://schema.org",
       "@type": "HairSalon",
@@ -178,25 +220,18 @@
         postalCode: cfg.endereco.cep,
         addressCountry: "BR",
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: -19.93,
+        longitude: -43.94,
+      },
+      priceRange: "R$ —",
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: String(cfg.avaliacao.nota),
         reviewCount: String(cfg.avaliacao.total),
       },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:00",
-          closes: "19:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: "Saturday",
-          opens: "09:00",
-          closes: "18:00",
-        },
-      ],
+      openingHoursSpecification: specs,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Serviços",
@@ -238,7 +273,7 @@
           }
         });
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
     reveals.forEach(function (el) {
       io.observe(el);
@@ -250,22 +285,31 @@
   var fixo = document.getElementById("wa-fixo");
   var hero = document.getElementById("hero");
 
+  function fixoVisivel(sim) {
+    if (sim) {
+      fixo.classList.add("translate-y-24", "opacity-0");
+      fixo.classList.remove("translate-y-0", "opacity-100");
+      fixo.setAttribute("inert", ""); // fora do foco do teclado enquanto oculto
+    } else {
+      fixo.classList.remove("translate-y-24", "opacity-0");
+      fixo.classList.add("translate-y-0", "opacity-100");
+      fixo.removeAttribute("inert");
+    }
+  }
+
   if (fixo && hero && "IntersectionObserver" in window) {
     var heroIo = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            fixo.classList.add("translate-y-24", "opacity-0");
-            fixo.classList.remove("translate-y-0", "opacity-100");
-          } else {
-            fixo.classList.remove("translate-y-24", "opacity-0");
-            fixo.classList.add("translate-y-0", "opacity-100");
-          }
+          fixoVisivel(entry.isIntersecting);
         });
       },
       { threshold: 0.1 },
     );
     heroIo.observe(hero);
+  } else if (fixo) {
+    // Sem IntersectionObserver: mostra o botão (nunca deixa controle invisível)
+    fixoVisivel(false);
   }
 
   /* ── 6. Ano do rodapé ────────────────────────────────────────────────── */
