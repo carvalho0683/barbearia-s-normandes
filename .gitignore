@@ -21,3 +21,6 @@ code.txt
 plans/
 assets/img/video barrbearia.html
 assets/img/video barrbearia_files/
+
+.vercel
+.env*
