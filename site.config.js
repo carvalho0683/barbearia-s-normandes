@@ -17,7 +17,8 @@
    ══════════════════════════════════════════════════════════════════════ */
 window.SITE_CONFIG = {
   nome: "Barbearia Rota 66",
-  tagline: "Corte e barba com hora marcada no bairro Europa, Belo Horizonte",
+  tagline:
+    "Corte e barba com hora marcada, no bairro Europa, em Belo Horizonte",
 
   /* WhatsApp — número em formato internacional, sem "+" nem espaços */
   whatsapp: {
@@ -76,7 +77,7 @@ window.SITE_CONFIG = {
       id: "corte",
       nome: "Corte",
       descricao:
-        "Corte masculino alinhado ao seu estilo, com acabamento preciso no pescoço e nas laterais.",
+        "Corte masculino ajustado ao seu perfil, com acabamento preciso na nuca e nas laterais.",
       duracao: "45 min",
       preco: "«PREÇO A DEFINIR»",
       placeholder: true,
@@ -85,7 +86,7 @@ window.SITE_CONFIG = {
       id: "barba",
       nome: "Barba com toalha quente",
       descricao:
-        "Barba clássica com toalha quente, navalha e cuidado com a pele.",
+        "Barba clássica preparada com toalha quente, navalha e cuidados especiais com a pele.",
       duracao: "30 min",
       preco: "«PREÇO A DEFINIR»",
       placeholder: true,
@@ -94,7 +95,7 @@ window.SITE_CONFIG = {
       id: "combo",
       nome: "Combo Corte + Barba",
       descricao:
-        "Corte e barba no mesmo horário — saia impecável de uma vez só.",
+        "Corte e barba realizados no mesmo horário — para que saia impecável em uma única visita.",
       duracao: "60 min",
       preco: "«PREÇO A DEFINIR»",
       placeholder: true,
@@ -104,17 +105,19 @@ window.SITE_CONFIG = {
   /* ⚠️ PLACEHOLDER: textos provisórios — substituir pelos reais do Google */
   depoimentos: [
     {
-      texto: "Corte impecável e atendimento sem erro. Recomendo demais.",
+      texto: "Serviço executado com primor e atendimento cortês. Recomendo.",
       nome: "Cliente Rota 66",
       placeholder: true,
     },
     {
-      texto: "Barba com toalha quente é outra coisa. Ambiente cuidado.",
+      texto:
+        "A barba com toalha quente é um privilégio. Ambiente agradável e bem cuidado.",
       nome: "Cliente Rota 66",
       placeholder: true,
     },
     {
-      texto: "Pontualidade e capricho do começo ao fim. Virei cliente.",
+      texto:
+        "Pontualidade e capricho do início ao fim. Tornei-me cliente fiel.",
       nome: "Cliente Rota 66",
       placeholder: true,
     },

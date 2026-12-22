@@ -19,10 +19,10 @@
   function waLink(servico, barbeiro) {
     // Mensagem condicional: sem serviço/barbeiro definidos, não envia
     // "A definir" para o WhatsApp do negócio (ex.: CTA do hero).
-    var partes = ["Olá! Vim pela Barbearia Rota 66."];
+    var partes = ["Olá. Vim pelo site da Barbearia Rota 66."];
     if (servico) partes.push("Serviço: " + servico + ".");
     if (barbeiro) partes.push("Barbeiro: " + barbeiro + ".");
-    partes.push("Gostaria de agendar um horário.");
+    partes.push("Gostaria de agendar um horário, por favor.");
     return (
       "https://wa.me/" +
       cfg.whatsapp.numero +
