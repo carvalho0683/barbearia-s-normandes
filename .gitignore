@@ -27,5 +27,8 @@ apresentacao/_validacao/
 apresentacao/_cap/
 apresentacao/img/*.png
 
+# Pacote de entrega ao cliente (gerado sob demanda, não versionar)
+barbearia-rota-66-entrega.zip
+
 .vercel
 .env*
