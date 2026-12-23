@@ -2,26 +2,29 @@
 
 > **AVISO VISÍVEL — LEIA ANTES DE QUALQUER DEPLOY OU ENTREGA AO CLIENTE**
 >
-> Existem **2 PLACEHOLDERS** que **precisam ser trocados** antes de publicar
-> ou entregar a página ao cliente. Se forem publicados como estão, o cliente
-> verá «PREÇO A DEFINIR» nos cards de serviço e textos genéricos de avaliação.
+> Resta **1 PLACEHOLDER** que **precisa ser trocado** antes de publicar
+> ou entregar a página ao cliente: os textos genéricos de avaliação.
+> (Preços e durações já são reais — atualizados em 23/12/2026.)
 
 ---
 
 ## ✅ Placeholders obrigatórios
 
-### 1. Preços e duração dos serviços
+### 1. ~~Preços e duração dos serviços~~ ✅ RESOLVIDO (23/12/2026)
 
-**Arquivo:** `site.config.js` → bloco `servicos`
+**Arquivo:** `site.config.js` → blocos `servicos` e `cosmeticos`
 
-| Serviço                 | Campo     | Valor atual (PLACEHOLDER)         |
-| ----------------------- | --------- | --------------------------------- |
-| Corte                   | `preco`   | `«PREÇO A DEFINIR»`               |
-| Corte                   | `duracao` | `45 min` (provisório — confirmar) |
-| Barba com toalha quente | `preco`   | `«PREÇO A DEFINIR»`               |
-| Barba com toalha quente | `duracao` | `30 min` (provisório — confirmar) |
-| Combo Corte + Barba     | `preco`   | `«PREÇO A DEFINIR»`               |
-| Combo Corte + Barba     | `duracao` | `60 min` (provisório — confirmar) |
+| Serviço                 | Campo     | Valor atual                                  |
+| ----------------------- | --------- | -------------------------------------------- |
+| Corte                   | `preco`   | `R$ 40,00`                                   |
+| Corte                   | `duracao` | `30 min`                                     |
+| Barba com toalha quente | `preco`   | `R$ 40,00`                                   |
+| Barba com toalha quente | `duracao` | `30 min`                                     |
+| Combo Corte + Barba     | `preco`   | `R$ 80,00` (soma, sem desconto)              |
+| Combo Corte + Barba     | `duracao` | `50 min`                                     |
+| Sobrancelha             | `preco`   | `R$ 30,00` · `15 min`                        |
+| Relaxamento             | `preco`   | `R$ 60,00` · `30 min`                        |
+| Cosméticos (6 itens)    | `preco`   | `R$ 25,00` a `R$ 50,00` (seção § cosmeticos) |
 
 **Como trocar:** edite os valores em `site.config.js` e execute `npm run build` (o CSS não muda, mas o JSON-LD regenera sozinho ao carregar a página).
 
@@ -41,7 +44,7 @@ Os 3 depoimentos atuais são **provisórios** (`"Cliente Rota 66"`). Substitua p
 ## ✅ Checklist técnico antes do `npx vercel --prod`
 
 - [ ] `npm run build` executado sem erros (gera `assets/css/styles.css`)
-- [ ] Placeholder 1 (preços/duração) **substituído** por valores reais
+- [x] Placeholder 1 (preços/duração) **substituído** por valores reais (23/12/2026)
 - [ ] Placeholder 2 (avaliações) **substituído** por textos reais (config **e** HTML)
 - [ ] Número do WhatsApp conferido: `(31) 98670-7298` → `5531986707298`
 - [ ] Endereço e horários conferidos com o cliente (horários: `site.config.js` → `horarios`, inclui os campos `dayOfWeek/opens/closes` do JSON-LD)

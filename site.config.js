@@ -5,20 +5,20 @@
    ATUALIZAÇÃO AUTOMÁTICA (ao recarregar a página):
      nome, tagline, whatsapp, endereco, horarios (texto + JSON-LD),
      instagram, avaliacao (nota/total/URL), pagamentos, barbeiros,
-     servicos (nome/preco/duracao), depoimentos, mapa (embed/rota).
+     servicos (nome/preco/duracao), cosmeticos (nome/preco),
+      depoimentos, mapa (embed/rota).
 
    EDIÇÃO MANUAL (fora do config — ver DEPLOY-CHECKLIST.md):
      • FAQ: texto em index.html (§ faq) E JSON-LD #ld-faq — editar os dois juntos
      • canonical / og:url quando houver domínio próprio
 
-   ⚠️ PLACEHOLDERS antes da entrega ao cliente (ver DEPLOY-CHECKLIST.md):
-      1. precos/duracao dos servicos
-      2. textos reais das avaliacoes do Google
+   ⚠️ PLACEHOLDER antes da entrega ao cliente (ver DEPLOY-CHECKLIST.md):
+      textos reais das avaliacoes do Google (precos/duracoes ja sao reais)
    ══════════════════════════════════════════════════════════════════════ */
 window.SITE_CONFIG = {
   nome: "Barbearia Rota 66",
   tagline:
-    "Corte e barba com hora marcada, no bairro Europa, em Belo Horizonte",
+    "Corte e barba por ordem de chegada e com horário marcado, no bairro Europa, em Belo Horizonte",
 
   /* WhatsApp — número em formato internacional, sem "+" nem espaços */
   whatsapp: {
@@ -71,16 +71,16 @@ window.SITE_CONFIG = {
 
   barbeiros: ["Normandes", "Qualquer barbeiro"],
 
-  /* ⚠️ PLACEHOLDER: preco e duracao provisorios — trocar antes do deploy */
+  /* Serviços — valores reais (R$ 40 corte · R$ 40 barba · combo = soma dos dois,
+     sem desconto · R$ 30 sobrancelha · R$ 60 relaxamento) */
   servicos: [
     {
       id: "corte",
       nome: "Corte",
       descricao:
         "Corte masculino ajustado ao seu perfil, com acabamento preciso na nuca e nas laterais.",
-      duracao: "45 min",
-      preco: "«PREÇO A DEFINIR»",
-      placeholder: true,
+      duracao: "30 min",
+      preco: "R$ 40,00",
     },
     {
       id: "barba",
@@ -88,18 +88,42 @@ window.SITE_CONFIG = {
       descricao:
         "Barba clássica preparada com toalha quente, navalha e cuidados especiais com a pele.",
       duracao: "30 min",
-      preco: "«PREÇO A DEFINIR»",
-      placeholder: true,
+      preco: "R$ 40,00",
     },
     {
       id: "combo",
       nome: "Combo Corte + Barba",
       descricao:
         "Corte e barba realizados no mesmo horário — para que saia impecável em uma única visita.",
-      duracao: "60 min",
-      preco: "«PREÇO A DEFINIR»",
-      placeholder: true,
+      duracao: "50 min",
+      preco: "R$ 80,00",
     },
+    {
+      id: "sobrancelha",
+      nome: "Sobrancelha",
+      descricao:
+        "Desenho e alinhamento das sobrancelhas executados com precisão, em harmonia com as suas feições.",
+      duracao: "15 min",
+      preco: "R$ 30,00",
+    },
+    {
+      id: "relaxamento",
+      nome: "Relaxamento",
+      descricao:
+        "Relaxamento para cabelo curto masculino, que confere movimento e disciplina aos fios.",
+      duracao: "30 min",
+      preco: "R$ 60,00",
+    },
+  ],
+
+  /* Cosméticos vendidos na barbearia — seção própria (§ cosméticos) */
+  cosmeticos: [
+    { nome: "Pomada Luke", preco: "R$ 30,00" },
+    { nome: "Pomada Fox", preco: "R$ 30,00" },
+    { nome: "Gel Look", preco: "R$ 25,00" },
+    { nome: "Gel Black White", preco: "R$ 25,00" },
+    { nome: "Shake", preco: "R$ 50,00" },
+    { nome: "Óleo para barba", preco: "R$ 50,00" },
   ],
 
   /* ⚠️ PLACEHOLDER: textos provisórios — substituir pelos reais do Google */

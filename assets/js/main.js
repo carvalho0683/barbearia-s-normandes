@@ -129,6 +129,26 @@
     });
   }
 
+  // Cosméticos: renderizados a partir do config (o HTML traz fallback
+  // estático para o caso de JS desativado)
+  var gridCosmeticos = document.getElementById("cosmeticos-grid");
+  if (gridCosmeticos && cfg.cosmeticos && cfg.cosmeticos.length) {
+    gridCosmeticos.textContent = "";
+    cfg.cosmeticos.forEach(function (c) {
+      var card = document.createElement("article");
+      card.className = "reveal is-visible rule-gold bg-surface p-6";
+      var nome = document.createElement("h3");
+      nome.className = "text-lg text-bone";
+      nome.textContent = c.nome;
+      var preco = document.createElement("p");
+      preco.className = "mt-2 font-display text-lg font-bold text-gold";
+      preco.textContent = c.preco;
+      card.appendChild(nome);
+      card.appendChild(preco);
+      gridCosmeticos.appendChild(card);
+    });
+  }
+
   // WhatsApp: todos os [data-wa-cta] e [data-wa-servico]
   document.querySelectorAll("[data-wa-cta]").forEach(function (el) {
     el.href = waLink(null, null);
