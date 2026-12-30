@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://srnormandes.vercel.app/sitemap.xml
+Sitemap: https://barbeariasnormandes.vercel.app/sitemap.xml

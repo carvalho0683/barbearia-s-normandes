@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   SITE.CONFIG.JS — Barbearia Rota 66
+   SITE.CONFIG.JS — Barbearia S. Normandes
    Fonte de dados editáveis da página.
 
    ATUALIZAÇÃO AUTOMÁTICA (ao recarregar a página):
@@ -16,9 +16,9 @@
       textos reais das avaliacoes do Google (precos/duracoes ja sao reais)
    ══════════════════════════════════════════════════════════════════════ */
 window.SITE_CONFIG = {
-  nome: "Barbearia Rota 66",
+  nome: "Barbearia S. Normandes",
   tagline:
-    "Corte e barba por ordem de chegada e com horário marcado, no bairro Europa, em Belo Horizonte",
+    "Corte e barba por ordem de chegada e com horário marcado, no bairro Europa, em Belo Horizonte — desde 2000",
 
   /* WhatsApp — número em formato internacional, sem "+" nem espaços */
   whatsapp: {
@@ -64,7 +64,7 @@ window.SITE_CONFIG = {
   avaliacao: {
     nota: 4.9,
     total: 43,
-    url: "https://www.google.com/maps/search/?api=1&query=Barbearia+Rota+66+Rua+Haia+15+Belo+Horizonte",
+    url: "https://www.google.com/maps/search/?api=1&query=Barbearia+S.+Normandes+Rua+Haia+15+Belo+Horizonte",
   },
 
   pagamentos: ["Crédito", "Débito", "Pagamento por aproximação (NFC)"],
@@ -84,40 +84,30 @@ window.SITE_CONFIG = {
     {
       id: "corte",
       nome: "Corte",
-      descricao:
-        "Corte masculino ajustado ao seu perfil, com acabamento preciso na nuca e nas laterais.",
       duracao: "30 min",
       preco: "R$ 40,00",
     },
     {
       id: "barba",
       nome: "Barba com toalha quente",
-      descricao:
-        "Barba clássica preparada com toalha quente, navalha e cuidados especiais com a pele.",
       duracao: "30 min",
       preco: "R$ 40,00",
     },
     {
       id: "combo",
       nome: "Combo Corte + Barba",
-      descricao:
-        "Corte e barba realizados no mesmo horário — para que saia impecável em uma única visita.",
       duracao: "50 min",
       preco: "R$ 80,00",
     },
     {
       id: "sobrancelha",
       nome: "Sobrancelha",
-      descricao:
-        "Desenho e alinhamento das sobrancelhas executados com precisão, em harmonia com as suas feições.",
       duracao: "15 min",
       preco: "R$ 30,00",
     },
     {
       id: "relaxamento",
       nome: "Relaxamento",
-      descricao:
-        "Relaxamento para cabelo curto masculino, que confere movimento e disciplina aos fios.",
       duracao: "30 min",
       preco: "R$ 60,00",
     },
@@ -129,7 +119,7 @@ window.SITE_CONFIG = {
     { nome: "Pomada Fox", preco: "R$ 30,00" },
     { nome: "Gel Look", preco: "R$ 25,00" },
     { nome: "Gel Black White", preco: "R$ 25,00" },
-    { nome: "Shake", preco: "R$ 50,00" },
+    { nome: "After Shave", preco: "R$ 50,00" },
     { nome: "Óleo para barba", preco: "R$ 50,00" },
   ],
 
@@ -137,19 +127,19 @@ window.SITE_CONFIG = {
   depoimentos: [
     {
       texto: "Serviço executado com primor e atendimento cortês. Recomendo.",
-      nome: "Cliente Rota 66",
+      nome: "Cliente Barbearia S. Normandes",
       placeholder: true,
     },
     {
       texto:
         "A barba com toalha quente é um privilégio. Ambiente agradável e bem cuidado.",
-      nome: "Cliente Rota 66",
+      nome: "Cliente Barbearia S. Normandes",
       placeholder: true,
     },
     {
       texto:
         "Pontualidade e capricho do início ao fim. Tornei-me cliente fiel.",
-      nome: "Cliente Rota 66",
+      nome: "Cliente Barbearia S. Normandes",
       placeholder: true,
     },
   ],
