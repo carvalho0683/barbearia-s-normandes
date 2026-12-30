@@ -43,6 +43,33 @@
     return typeof u === "string" && /^https:\/\//.test(u) ? u : "#";
   }
 
+  /* ── Analytics GA4: só carrega se analytics.ga4Id estiver preenchido.
+     Sem ID, nenhum script externo é chamado e nenhum cookie é criado. ── */
+  var ga4Id =
+    cfg.analytics && /^G-[A-Z0-9]+$/i.test(cfg.analytics.ga4Id || "")
+      ? cfg.analytics.ga4Id
+      : "";
+
+  function track(evento, params) {
+    if (!ga4Id || typeof window.gtag !== "function") return;
+    window.gtag("event", evento, params || {});
+  }
+
+  if (ga4Id) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", ga4Id);
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src =
+      "https://www.googletagmanager.com/gtag/js?id=" +
+      encodeURIComponent(ga4Id);
+    document.head.appendChild(gaScript);
+  }
+
   function setText(sel, valor) {
     var el = document.querySelector(sel);
     if (el) el.textContent = valor;
@@ -154,6 +181,11 @@
     el.href = waLink(null, null);
     el.target = "_blank";
     el.rel = "noopener noreferrer";
+    el.addEventListener("click", function () {
+      track("whatsapp_click", {
+        cta_location: el.getAttribute("data-wa-cta"),
+      });
+    });
   });
 
   document.querySelectorAll("[data-wa-servico]").forEach(function (el) {
@@ -161,6 +193,12 @@
     el.href = waLink(svc ? svc.nome : null, null);
     el.target = "_blank";
     el.rel = "noopener noreferrer";
+    el.addEventListener("click", function () {
+      track("whatsapp_click", {
+        cta_location: "card_servico",
+        servico: svc ? svc.nome : null,
+      });
+    });
   });
 
   // Rodapé: link do WhatsApp
@@ -169,6 +207,26 @@
     waRodape.href = waLink(null, null);
     waRodape.target = "_blank";
     waRodape.rel = "noopener noreferrer";
+  }
+
+  // Analytics: cliques de rota, avaliação Google e Instagram
+  var linkRota = document.querySelector('[data-config="rota-url"]');
+  if (linkRota) {
+    linkRota.addEventListener("click", function () {
+      track("directions_click", {});
+    });
+  }
+  var linkAvaliacao = document.querySelector('[data-config="avaliacao-url"]');
+  if (linkAvaliacao) {
+    linkAvaliacao.addEventListener("click", function () {
+      track("google_profile_click", {});
+    });
+  }
+  var linkInstagram = document.querySelector('[data-config="instagram-url"]');
+  if (linkInstagram) {
+    linkInstagram.addEventListener("click", function () {
+      track("instagram_click", {});
+    });
   }
 
   /* ── 2. Formulário de agendamento (serviço + barbeiro) ───────────────── */
@@ -204,6 +262,7 @@
       e.preventDefault();
       var svc = servicoPorId(selServico ? selServico.value : "combo");
       var barbeiro = selBarbeiro ? selBarbeiro.value : null;
+      track("agendamento_submit", { servico: svc.nome, barbeiro: barbeiro });
       window.open(waLink(svc.nome, barbeiro), "_blank", "noopener,noreferrer");
     });
   }

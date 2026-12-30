@@ -71,6 +71,13 @@ window.SITE_CONFIG = {
 
   barbeiros: ["Normandes", "Qualquer barbeiro"],
 
+  /* Google Analytics 4 — preencher com o ID (G-XXXXXXXXXX) da propriedade
+     criada NA CONTA GOOGLE DO CLIENTE. Vazio = desligado (nenhum script
+     carrega e nenhum cookie é criado). Ver GOOGLE-INTEGRATIONS.md. */
+  analytics: {
+    ga4Id: "",
+  },
+
   /* Serviços — valores reais (R$ 40 corte · R$ 40 barba · combo = soma dos dois,
      sem desconto · R$ 30 sobrancelha · R$ 60 relaxamento) */
   servicos: [
