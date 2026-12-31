@@ -75,7 +75,7 @@ window.SITE_CONFIG = {
      criada NA CONTA GOOGLE DO CLIENTE. Vazio = desligado (nenhum script
      carrega e nenhum cookie é criado). Ver GOOGLE-INTEGRATIONS.md. */
   analytics: {
-    ga4Id: "G-KH5DFDKXN5",
+    ga4Id: "G-RG2Z9RWM6P",
   },
 
   /* Serviços — duração real + texto de apoio valorizando o serviço */
