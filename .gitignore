@@ -32,3 +32,7 @@ barbearia-rota-66-entrega.zip
 
 .vercel
 .env*
+
+# OpenCode config
+.opencode/
+opencode.json
