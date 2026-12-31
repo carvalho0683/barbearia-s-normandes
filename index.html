@@ -3,15 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      /* Marca que o JS está ativo: o reveal (opacity 0) só se aplica sob .js,
-         garantindo página visível mesmo sem JavaScript */
       document.documentElement.classList.add("js");
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Barbearia S. Normandes | Corte e Barba no Bairro Europa, BH</title>
     <meta
       name="description"
-      content="Barbearia S. Normandes, no bairro Europa, em Belo Horizonte/MG, desde 2000. Corte masculino, barba com toalha quente e combo, sempre por ordem de chegada e horário marcado. Avaliação 4,9 no Google. Agendamento pelo WhatsApp."
+      content="Corte e barba por ordem de chegada e com horário marcado, no bairro Europa, em Belo Horizonte — desde 2000. Avaliação 4,9 no Google. Agendamento pelo WhatsApp."
     />
     <meta name="theme-color" content="#0B0B0C" />
     <link rel="canonical" href="https://barbeariasnormandes.vercel.app/" />
@@ -70,7 +68,7 @@
         "@context": "https://schema.org",
         "@type": "HairSalon",
         "name": "Barbearia S. Normandes",
-        "description": "Barbearia no bairro Europa, Belo Horizonte/MG. Corte masculino e barba com toalha quente, por ordem de chegada e horário marcado.",
+        "description": "Corte e barba por ordem de chegada e com horário marcado, no bairro Europa, em Belo Horizonte — desde 2000",
         "telephone": "+5531986707298",
         "address": {
           "@type": "PostalAddress",
@@ -100,7 +98,7 @@
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
+            "dayOfWeek": ["Saturday"],
             "opens": "09:00",
             "closes": "18:00"
           }
@@ -178,11 +176,11 @@
           aria-label="Barbearia S. Normandes — início"
         >
           <img
-            src="assets/img/logo-topo.jpg"
-            alt="Barbearia S. Normandes — desde 2000"
-            class="h-10 w-auto md:h-12"
-            width="900"
-            height="490"
+            src="assets/img/logo-circular-transparent.png"
+            alt="Barbearia S. Normandes"
+            class="h-9 w-9 md:h-10 md:w-10"
+            width="192"
+            height="192"
             fetchpriority="high"
           />
         </a>
@@ -227,8 +225,6 @@
         id="hero"
         class="relative flex min-h-svh items-center overflow-hidden pt-20"
       >
-        <!-- FOTO REAL (original era 16:9; a foto é retrato — o object-cover
-             faz o recorte sob o overlay escuro) -->
         <img
           src="assets/img/1.webp"
           alt="Interior da Barbearia S. Normandes com cadeiras de barbeiro, sofá e galeria de fotos na parede"
@@ -242,26 +238,29 @@
           aria-hidden="true"
         ></div>
 
-        <div class="relative mx-auto w-full max-w-6xl px-4 py-24 md:px-8">
-          <p class="eyebrow mb-6">
-            Barbearia S. Normandes · Desde 2000 · Bairro Europa, BH
+        <div
+          class="relative mx-auto w-full max-w-6xl px-4 py-24 md:px-8 md:py-32"
+        >
+          <p class="eyebrow mb-6 text-center">
+            Barbearia S. Normandes&nbsp;—&nbsp;Desde 2000&nbsp;—&nbsp;Bairro
+            Europa, BH
           </p>
           <h1
-            class="max-w-3xl text-5xl leading-[1.05] font-extrabold text-bone md:text-7xl"
+            class="max-w-3xl mx-auto text-center text-5xl leading-[1.05] font-extrabold text-bone md:text-7xl"
           >
             A arte de cuidar<br />
             <span class="text-gold">da sua imagem.</span>
           </h1>
-          <p class="mt-6 max-w-xl text-lg text-mist md:text-xl">
-            Atendemos por ordem de chegada e também com horário marcado, no
-            bairro Europa, em Belo Horizonte. Corte masculino, barba clássica,
-            combo, sobrancelha e relaxamento executados com esmero e
-            pontualidade.
+          <p
+            class="mt-6 max-w-2xl mx-auto text-center text-lg text-mist md:text-xl leading-relaxed"
+          >
+            Atendimento por ordem de chegada e horário marcado no bairro Europa,
+            Belo Horizonte. Corte, barba clássica, combo, sobrancelha e
+            relaxamento executados com esmero e pontualidade.
           </p>
           <div
-            class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
+            class="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:items-center"
           >
-            <!-- CTA único do hero -->
             <a
               href="https://wa.me/5531986707298"
               data-wa-cta="hero"
@@ -275,7 +274,9 @@
               >Conhecer os serviços ↓</a
             >
           </div>
-          <p class="mt-8 flex items-center gap-2 text-sm text-mist">
+          <p
+            class="mt-10 flex items-center justify-center gap-2 text-sm text-mist"
+          >
             <span aria-hidden="true" class="text-gold">★</span>
             <strong class="text-bone" data-config="avaliacao-nota">4,9</strong>
             <span data-config="avaliacao-total">(43 avaliações)</span> no Google
@@ -291,7 +292,6 @@
         <div class="mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-20">
           <h2 id="pilares-titulo" class="sr-only">Nossos pilares</h2>
           <div class="grid items-start gap-12 md:grid-cols-2 md:gap-16">
-            <!-- Foto pública (Unsplash) — ferramentas do ofício -->
             <figure class="reveal relative overflow-hidden">
               <img
                 src="assets/img/web/ferramentas.jpg"
@@ -372,10 +372,7 @@
         </div>
       </section>
 
-      <!-- § experiencia — faixa editorial full-bleed
-           Copy 100% original: tema experiencial inspirado no segmento
-           (referência: seuelias.com), reescrito para não gerar plágio.
-           Foto pública Unsplash (licença livre para uso comercial). -->
+      <!-- § experiencia -->
       <section
         id="experiencia"
         class="relative overflow-hidden"
@@ -423,12 +420,11 @@
           Serviços
         </h2>
         <p class="mt-4 max-w-xl text-mist">
-          Selecione o serviço de seu interesse — duração e valor indicados
-          abaixo. Cada opção conduz diretamente ao WhatsApp.
+          Selecione o serviço de seu interesse — a duração está indicada abaixo.
+          O valor é informado no atendimento via WhatsApp.
         </p>
 
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Cards de serviço: valores do site.config.js via data-config -->
           <article
             class="reveal flex flex-col border border-white/10 bg-surface p-8 transition-colors hover:border-gold/50"
             data-servico="corte"
@@ -447,15 +443,10 @@
                 30 min
               </dd>
             </dl>
-            <dl class="mt-2 flex items-baseline justify-between">
-              <dt class="text-xs tracking-widest text-mist uppercase">Valor</dt>
-              <dd
-                class="font-display text-lg font-bold text-gold"
-                data-config="servico-corte-preco"
-              >
-                R$ 40,00
-              </dd>
-            </dl>
+            <p
+              class="mt-4 text-sm text-mist leading-relaxed"
+              data-config="servico-corte-textoApoio"
+            ></p>
             <a
               href="https://wa.me/5531986707298"
               data-wa-servico="corte"
@@ -482,15 +473,10 @@
                 30 min
               </dd>
             </dl>
-            <dl class="mt-2 flex items-baseline justify-between">
-              <dt class="text-xs tracking-widest text-mist uppercase">Valor</dt>
-              <dd
-                class="font-display text-lg font-bold text-gold"
-                data-config="servico-barba-preco"
-              >
-                R$ 40,00
-              </dd>
-            </dl>
+            <p
+              class="mt-4 text-sm text-mist leading-relaxed"
+              data-config="servico-barba-textoApoio"
+            ></p>
             <a
               href="https://wa.me/5531986707298"
               data-wa-servico="barba"
@@ -500,12 +486,9 @@
           </article>
 
           <article
-            class="reveal flex flex-col border border-gold/40 bg-surface p-8 transition-colors hover:border-gold"
+            class="reveal flex flex-col border border-white/10 bg-surface p-8 transition-colors hover:border-gold/50"
             data-servico="combo"
           >
-            <p class="mb-2 text-xs tracking-widest text-gold uppercase">
-              Mais procurado
-            </p>
             <h3 class="text-2xl text-bone">Combo Corte + Barba</h3>
             <dl
               class="mt-6 flex items-baseline justify-between border-t border-white/10 pt-4"
@@ -520,15 +503,10 @@
                 50 min
               </dd>
             </dl>
-            <dl class="mt-2 flex items-baseline justify-between">
-              <dt class="text-xs tracking-widest text-mist uppercase">Valor</dt>
-              <dd
-                class="font-display text-lg font-bold text-gold"
-                data-config="servico-combo-preco"
-              >
-                R$ 80,00
-              </dd>
-            </dl>
+            <p
+              class="mt-4 text-sm text-mist leading-relaxed"
+              data-config="servico-combo-textoApoio"
+            ></p>
             <a
               href="https://wa.me/5531986707298"
               data-wa-servico="combo"
@@ -555,15 +533,10 @@
                 15 min
               </dd>
             </dl>
-            <dl class="mt-2 flex items-baseline justify-between">
-              <dt class="text-xs tracking-widest text-mist uppercase">Valor</dt>
-              <dd
-                class="font-display text-lg font-bold text-gold"
-                data-config="servico-sobrancelha-preco"
-              >
-                R$ 30,00
-              </dd>
-            </dl>
+            <p
+              class="mt-4 text-sm text-mist leading-relaxed"
+              data-config="servico-sobrancelha-textoApoio"
+            ></p>
             <a
               href="https://wa.me/5531986707298"
               data-wa-servico="sobrancelha"
@@ -590,15 +563,10 @@
                 30 min
               </dd>
             </dl>
-            <dl class="mt-2 flex items-baseline justify-between">
-              <dt class="text-xs tracking-widest text-mist uppercase">Valor</dt>
-              <dd
-                class="font-display text-lg font-bold text-gold"
-                data-config="servico-relaxamento-preco"
-              >
-                R$ 60,00
-              </dd>
-            </dl>
+            <p
+              class="mt-4 text-sm text-mist leading-relaxed"
+              data-config="servico-relaxamento-textoApoio"
+            ></p>
             <a
               href="https://wa.me/5531986707298"
               data-wa-servico="relaxamento"
@@ -609,9 +577,7 @@
         </div>
       </section>
 
-      <!-- § cosmeticos — seção própria de produtos vendidos na barbearia;
-           nomes/preços vêm do site.config.js (cosmeticos), com fallback
-           estático abaixo para JS desativado -->
+      <!-- § cosmeticos -->
       <section
         id="cosmeticos"
         class="mx-auto max-w-6xl px-4 py-20 md:px-8 md:py-28"
@@ -623,7 +589,8 @@
         </h2>
         <p class="mt-4 max-w-xl text-mist">
           Linha de cosméticos selecionada pela Barbearia S. Normandes,
-          disponível para aquisição durante o seu atendimento.
+          disponível para aquisição durante o seu atendimento. Valores sob
+          consulta.
         </p>
 
         <div
@@ -632,39 +599,50 @@
         >
           <article class="reveal rule-gold bg-surface p-6">
             <h3 class="text-lg text-bone">Pomada Luke</h3>
-            <p class="mt-2 font-display text-lg font-bold text-gold">
-              R$ 30,00
-            </p>
+            <p
+              class="mt-2 text-sm text-mist leading-relaxed"
+              data-config="cosmetico-Pomada Luke-textoApoio"
+            ></p>
           </article>
+
           <article class="reveal rule-gold bg-surface p-6">
             <h3 class="text-lg text-bone">Pomada Fox</h3>
-            <p class="mt-2 font-display text-lg font-bold text-gold">
-              R$ 30,00
-            </p>
+            <p
+              class="mt-2 text-sm text-mist leading-relaxed"
+              data-config="cosmetico-Pomada Fox-textoApoio"
+            ></p>
           </article>
+
           <article class="reveal rule-gold bg-surface p-6">
             <h3 class="text-lg text-bone">Gel Look</h3>
-            <p class="mt-2 font-display text-lg font-bold text-gold">
-              R$ 25,00
-            </p>
+            <p
+              class="mt-2 text-sm text-mist leading-relaxed"
+              data-config="cosmetico-Gel Look-textoApoio"
+            ></p>
           </article>
+
           <article class="reveal rule-gold bg-surface p-6">
             <h3 class="text-lg text-bone">Gel Black White</h3>
-            <p class="mt-2 font-display text-lg font-bold text-gold">
-              R$ 25,00
-            </p>
+            <p
+              class="mt-2 text-sm text-mist leading-relaxed"
+              data-config="cosmetico-Gel Black White-textoApoio"
+            ></p>
           </article>
+
           <article class="reveal rule-gold bg-surface p-6">
             <h3 class="text-lg text-bone">After Shave</h3>
-            <p class="mt-2 font-display text-lg font-bold text-gold">
-              R$ 50,00
-            </p>
+            <p
+              class="mt-2 text-sm text-mist leading-relaxed"
+              data-config="cosmetico-After Shave-textoApoio"
+            ></p>
           </article>
+
           <article class="reveal rule-gold bg-surface p-6">
             <h3 class="text-lg text-bone">Óleo para barba</h3>
-            <p class="mt-2 font-display text-lg font-bold text-gold">
-              R$ 50,00
-            </p>
+            <p
+              class="mt-2 text-sm text-mist leading-relaxed"
+              data-config="cosmetico-Óleo para barba-textoApoio"
+            ></p>
           </article>
         </div>
       </section>
@@ -678,7 +656,7 @@
         <div class="mx-auto max-w-6xl px-4 py-20 md:px-8 md:py-28">
           <p class="eyebrow mb-4">Bastidores</p>
           <h2 id="bastidores-titulo" class="text-4xl text-bone md:text-5xl">
-            Por dentro da Barbearia S. Normandes
+            Por dentro da Barbearia S.\u00A0Normandes
           </h2>
           <p class="mt-4 max-w-xl text-mist">
             Ambiente preparado para o seu horário.
@@ -760,6 +738,7 @@
           </div>
         </div>
       </section>
+
       <!-- § avaliacoes -->
       <section
         id="avaliacoes"
@@ -778,31 +757,30 @@
           </p>
         </div>
 
-        <!-- ⚠️ PLACEHOLDER: depoimentos provisórios — o main.js os renderiza
-             a partir de site.config.js (depoimentos); o HTML abaixo é o
-             fallback para JS desativado. Substituir pelos textos reais. -->
         <div class="mt-12 grid gap-6 md:grid-cols-3" id="depoimentos-grid">
           <blockquote class="reveal rule-gold bg-surface p-6">
             <p class="text-bone">
-              “Serviço executado com primor e atendimento cortês. Recomendo.”
+              "Serviço executado com primor e atendimento cortês. Recomendo."
             </p>
             <footer class="mt-4 text-sm text-mist">
               — Cliente Barbearia S. Normandes
             </footer>
           </blockquote>
+
           <blockquote class="reveal rule-gold bg-surface p-6">
             <p class="text-bone">
-              “A barba com toalha quente é um privilégio. Ambiente agradável e
-              bem cuidado.”
+              "A barba com toalha quente é um privilégio. Ambiente agradável e
+              bem cuidado."
             </p>
             <footer class="mt-4 text-sm text-mist">
               — Cliente Barbearia S. Normandes
             </footer>
           </blockquote>
+
           <blockquote class="reveal rule-gold bg-surface p-6">
             <p class="text-bone">
-              “Pontualidade e capricho do início ao fim. Tornei-me cliente
-              fiel.”
+              "Pontualidade e capricho do início ao fim. Tornei-me cliente
+              fiel."
             </p>
             <footer class="mt-4 text-sm text-mist">
               — Cliente Barbearia S. Normandes
@@ -812,7 +790,7 @@
 
         <a
           data-config="avaliacao-url"
-          href="https://www.google.com/maps/search/?api=1&query=Barbearia+Rota+66+Rua+Haia+15+Belo+Horizonte"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Barbearia+S.+Normandes+Rua+Haia+15+Belo+Horizonte"
           class="mt-8 inline-block text-sm text-gold underline-offset-4 hover:underline"
           target="_blank"
           rel="noopener noreferrer"
@@ -871,7 +849,7 @@
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 data-config="rota-url"
-                href="https://www.google.com/maps/dir/?api=1&destination=Rua+Haia,+15,+Europa,+Belo+Horizonte,+MG,+31620-560"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Haia,+15,+Europa,+Belo+Horizonte,+MG,+31620-560"
                 class="btn-gold"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -889,8 +867,8 @@
           <div class="reveal min-h-80 overflow-hidden border border-white/10">
             <iframe
               data-config="mapa-embed"
-              src="https://www.google.com/maps?q=Rua+Haia,+15+-+Europa,+Belo+Horizonte+-+MG,+31620-560&output=embed"
-              title="Mapa da Barbearia S. Normandes — Rua Haia, 15, Bairro Europa, Belo Horizonte"
+              src="https://www.google.com/maps?q=Rua+Haia,+15+-+Europa,+Belo+Horizonte+-+MG,+31620-560&amp;output=embed"
+              title="Mapa da Barbearia S. Normandes — Rua Haia, 15 — Europa, Belo Horizonte - MG, 31620-560"
               class="h-full min-h-80 w-full border-0 grayscale-[60%]"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -993,8 +971,7 @@
         </div>
       </section>
 
-      <!-- § agendar (CTA final com serviço + barbeiro)
-           Foto pública Unsplash de fundo com overlay escuro -->
+      <!-- § agendar -->
       <section
         id="agendar"
         class="relative overflow-hidden border-t border-gold/30"
@@ -1039,7 +1016,7 @@
               >
                 <option value="corte">Corte</option>
                 <option value="barba">Barba com toalha quente</option>
-                <option value="combo" selected>Combo Corte + Barba</option>
+                <option value="combo">Combo Corte + Barba</option>
                 <option value="sobrancelha">Sobrancelha</option>
                 <option value="relaxamento">Relaxamento</option>
               </select>
@@ -1079,17 +1056,23 @@
         class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3 md:px-8"
       >
         <div>
-          <img
-            src="assets/img/logo-topo.jpg"
-            alt="Barbearia S. Normandes — desde 2000"
-            class="h-16 w-auto"
-            width="900"
-            height="490"
-            loading="lazy"
-          />
+          <div class="flex flex-col items-center gap-3">
+            <img
+              src="assets/img/logo-circular-transparent.png"
+              alt="Barbearia S. Normandes"
+              class="h-16 w-16"
+              width="192"
+              height="192"
+            />
+            <p
+              class="font-display text-sm font-extrabold tracking-[0.2em] text-bone uppercase"
+            >
+              Barbearia S. Normandes
+            </p>
+          </div>
           <p class="mt-3 max-w-xs text-sm text-mist" data-config="tagline">
-            Corte e barba por ordem de chegada e horário marcado, no bairro
-            Europa, em Belo Horizonte.
+            Corte e barba por ordem de chegada e com horário marcado, no bairro
+            Europa, em Belo Horizonte — desde 2000
           </p>
         </div>
         <div class="text-sm">

@@ -126,8 +126,27 @@
       var partes = chave.split("-");
       var svc = servicoPorId(partes[1]);
       var campo = partes[2];
-      if (svc && (campo === "preco" || campo === "duracao")) {
+      if (
+        svc &&
+        (campo === "preco" || campo === "duracao" || campo === "textoApoio")
+      ) {
         el.textContent = svc[campo];
+      }
+      return;
+    }
+    if (chave.indexOf("cosmetico-") === 0) {
+      // formato: cosmetico-<nome>-textoApoio
+      // nome pode ter espaços, então pegamos tudo entre "cosmetico-" e "-textoApoio"
+      var prefix = "cosmetico-";
+      var suffix = "-textoApoio";
+      if (chave.startsWith(prefix) && chave.endsWith(suffix)) {
+        var nomeCosmetico = chave.slice(prefix.length, -suffix.length);
+        var cosmetico = cfg.cosmeticos.find(function (c) {
+          return c.nome === nomeCosmetico;
+        });
+        if (cosmetico && cosmetico.textoApoio) {
+          el.textContent = cosmetico.textoApoio;
+        }
       }
       return;
     }
@@ -167,11 +186,11 @@
       var nome = document.createElement("h3");
       nome.className = "text-lg text-bone";
       nome.textContent = c.nome;
-      var preco = document.createElement("p");
-      preco.className = "mt-2 font-display text-lg font-bold text-gold";
-      preco.textContent = c.preco;
+      var texto = document.createElement("p");
+      texto.className = "mt-2 text-sm text-mist leading-relaxed";
+      texto.textContent = c.textoApoio || "Disponível na barbearia";
       card.appendChild(nome);
-      card.appendChild(preco);
+      card.appendChild(texto);
       gridCosmeticos.appendChild(card);
     });
   }
